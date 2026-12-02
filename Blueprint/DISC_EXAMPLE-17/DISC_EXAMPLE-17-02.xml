@@ -35,6 +35,9 @@
                 <Data property="FailAction">
                   <DataReference data="Plant/Enumerations.FailActionClassification.FailClose"/>
                 </Data>
+                <Data property="FailActionRepresentation">
+                  <String>FC</String>
+                </Data>
                 <Components property="PersistentIdentifiers">
                   <Object type="Core/PersistentIdentifier">
                     <Data property="Context">
@@ -59,6 +62,9 @@
               <Object id="ControlledActuator3" type="Plant/Instrumentation.ControlledActuator">
                 <Data property="FailAction">
                   <DataReference data="Plant/Enumerations.FailActionClassification.FailRetainPosition"/>
+                </Data>
+                <Data property="FailActionRepresentation">
+                  <String>FM</String>
                 </Data>
                 <Components property="PersistentIdentifiers">
                   <Object type="Core/PersistentIdentifier">
@@ -1608,21 +1614,8 @@
                     </Components>
                   </Object>
                   <Object id="PropertyBreak1" type="Plant/Piping.PropertyBreak">
-                    <Data property="DiscProfile/BreakValue1">
-                      <String>D-20L00004A</String>
-                    </Data>
-                    <Data property="DiscProfile/BreakValue2">
-                      <String>D-20L00004B</String>
-                    </Data>
                     <Components property="DiscProfile/LogicalBreaks">
-                      <Object type="DiscProfile/InformationModel.LineIdBreak">
-                        <Data property="BreakValue1">
-                          <String>D-20L00004A</String>
-                        </Data>
-                        <Data property="BreakValue2">
-                          <String>D-20L00004B</String>
-                        </Data>
-                      </Object>
+                      <Object type="DiscProfile/InformationModel.LineIdBreak"/>
                     </Components>
                     <Components property="Nodes">
                       <Object id="PipingNode56" type="Plant/Piping.PipingNode"/>
@@ -1630,6 +1623,9 @@
                     </Components>
                   </Object>
                 </Components>
+                <Data property="DiscProfile/LineId">
+                  <String>D-20L00004A</String>
+                </Data>
                 <Data property="NominalDiameterNumericalValueRepresentation">
                   <String>1400</String>
                 </Data>
@@ -1825,6 +1821,9 @@
                     </Components>
                   </Object>
                 </Components>
+                <Data property="DiscProfile/LineId">
+                  <String>D-20L00004B</String>
+                </Data>
                 <Data property="NominalDiameterNumericalValueRepresentation">
                   <String>1200</String>
                 </Data>
@@ -2749,6 +2748,9 @@
                   <Object id="FlowOutPipeOffPageConnector1" type="Plant/Piping.FlowOutPipeOffPageConnector">
                     <Components property="ConnectorReference">
                       <Object type="Plant/Piping.PipeOffPageConnectorReferenceByNumber">
+                        <Data property="DiscProfile/ReferencedDrawingDescriptor">
+                          <String>TO TEST P&amp;ID3</String>
+                        </Data>
                         <Data property="ReferencedDrawingNumber">
                           <String>C01_NOA3</String>
                         </Data>
@@ -2868,21 +2870,8 @@
                     </Data>
                   </Object>
                   <Object id="PropertyBreak2" type="Plant/Piping.PropertyBreak">
-                    <Data property="DiscProfile/BreakValue1">
-                      <String>AS200</String>
-                    </Data>
-                    <Data property="DiscProfile/BreakValue2">
-                      <String>AD750</String>
-                    </Data>
                     <Components property="DiscProfile/LogicalBreaks">
-                      <Object type="DiscProfile/InformationModel.AreaBreak">
-                        <Data property="BreakValue1">
-                          <String>AS200</String>
-                        </Data>
-                        <Data property="BreakValue2">
-                          <String>AD750</String>
-                        </Data>
-                      </Object>
+                      <Object type="DiscProfile/InformationModel.PipingClassBreak"/>
                     </Components>
                     <Components property="Nodes">
                       <Object id="PipingNode105" type="Plant/Piping.PipingNode"/>
@@ -2892,6 +2881,9 @@
                 </Components>
                 <Data property="NominalDiameterNumericalValueRepresentation">
                   <String>0800</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>AD750</String>
                 </Data>
                 <Data property="DiscProfile/SegmentLineTypeRepresentation">
                   <String>Secondary</String>
@@ -2985,6 +2977,9 @@
                 </Components>
                 <Data property="NominalDiameterNumericalValueRepresentation">
                   <String>0800</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>AS200</String>
                 </Data>
                 <Data property="DiscProfile/SegmentLineTypeRepresentation">
                   <String>Secondary</String>
@@ -3524,6 +3519,9 @@
               <Object id="FlowOutSignalOffPageConnector1" type="Plant/Instrumentation.FlowOutSignalOffPageConnector">
                 <Components property="ConnectorReference">
                   <Object type="Plant/Instrumentation.SignalOffPageConnectorReferenceByNumber">
+                    <Data property="DiscProfile/ReferencedDrawingDescriptor">
+                      <String>TO TEST P&amp;ID3</String>
+                    </Data>
                     <Data property="ReferencedDrawingNumber">
                       <String>C01_NOA3</String>
                     </Data>
@@ -3559,7 +3557,7 @@
                 <References objects="#ProcessInstrumentationFunction3" property="Source"/>
                 <References objects="#FlowOutSignalOffPageConnector1" property="Target"/>
               </Object>
-              <Object type="Plant/Instrumentation.SignalConveyingFunction">
+              <Object id="SignalConveyingFunction15" type="Plant/Instrumentation.SignalConveyingFunction">
                 <Components property="PersistentIdentifiers">
                   <Object type="Core/PersistentIdentifier">
                     <Data property="Context">
@@ -3579,7 +3577,7 @@
                 <References objects="#ProcessInstrumentationFunction3" property="Source"/>
                 <References objects="#ProcessSafetyFunction1" property="Target"/>
               </Object>
-              <Object type="Plant/Instrumentation.SignalConveyingFunction">
+              <Object id="SignalConveyingFunction16" type="Plant/Instrumentation.SignalConveyingFunction">
                 <Components property="PersistentIdentifiers">
                   <Object type="Core/PersistentIdentifier">
                     <Data property="Context">
@@ -3599,7 +3597,7 @@
                 <References objects="#ProcessInstrumentationFunction3" property="Source"/>
                 <References objects="#ProcessSafetyFunction2" property="Target"/>
               </Object>
-              <Object type="Plant/Instrumentation.SignalConveyingFunction">
+              <Object id="SignalConveyingFunction17" type="Plant/Instrumentation.SignalConveyingFunction">
                 <Components property="PersistentIdentifiers">
                   <Object type="Core/PersistentIdentifier">
                     <Data property="Context">
@@ -8776,7 +8774,7 @@
                     <Components property="Elements">
                       <Object type="Profile/SymbolUsage">
                         <Data property="IsMirrored">
-                          <Boolean>false</Boolean>
+                          <Boolean>true</Boolean>
                         </Data>
                         <Data property="Position">
                           <AggregatedDataValue type="Core/Diagram.Point">
@@ -8789,7 +8787,7 @@
                           </AggregatedDataValue>
                         </Data>
                         <Data property="Rotation">
-                          <Double>180.0</Double>
+                          <Double>0.0</Double>
                         </Data>
                         <Data property="ScaleX">
                           <Double>1.0</Double>
@@ -11950,7 +11948,7 @@
                   </Object>
                   <Object type="Core/Diagram.RepresentationGroup">
                     <Components property="Groups">
-                      <Object type="Core/Diagram.Static">
+                      <Object type="Core/Diagram.Label">
                         <Components property="Elements">
                           <Object type="Profile/SymbolUsage">
                             <Data property="IsMirrored">
@@ -12017,6 +12015,90 @@
                       </Object>
                     </Components>
                     <References objects="#PropertyBreak1" property="Represents"/>
+                  </Object>
+                  <Object type="Core/Diagram.Label">
+                    <Components property="Elements">
+                      <Object type="Profile/SymbolUsage">
+                        <Data property="IsMirrored">
+                          <Boolean>false</Boolean>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>500.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>411.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="ScaleX">
+                          <Double>1.0</Double>
+                        </Data>
+                        <Data property="ScaleY">
+                          <Double>1.0</Double>
+                        </Data>
+                        <References objects="DiscProfile/ND0319" property="Symbol"/>
+                      </Object>
+                      <Object type="Core/Diagram.Text">
+                        <Data property="Alignment">
+                          <DataReference data="Core/Diagram.TextAlignment.RightBottom"/>
+                        </Data>
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Font">
+                          <String>Arial</String>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>500.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>411.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="Size">
+                          <Double>3.3</Double>
+                        </Data>
+                        <Components property="Template">
+                          <Object type="Core/Diagram.TextTemplate">
+                            <Components property="Fragments">
+                              <Object type="Core/Diagram.AttributeRepresentation">
+                                <Data property="AttributeName">
+                                  <String>DiscProfile/LineId</String>
+                                </Data>
+                                <References objects="#PipingNetworkSegment12" property="Object"/>
+                                <Data property="Type">
+                                  <DataReference data="Core/Diagram.AttributeRepresentationType.Value"/>
+                                </Data>
+                              </Object>
+                            </Components>
+                          </Object>
+                        </Components>
+                        <Data property="Text">
+                          <String>D-20L00004A</String>
+                        </Data>
+                      </Object>
+                    </Components>
                   </Object>
                 </Components>
                 <References objects="#PipingNetworkSegment12" property="Represents"/>
@@ -12707,6 +12789,90 @@
                       </Object>
                     </Components>
                     <References objects="#Flange11" property="Represents"/>
+                  </Object>
+                  <Object type="Core/Diagram.Label">
+                    <Components property="Elements">
+                      <Object type="Profile/SymbolUsage">
+                        <Data property="IsMirrored">
+                          <Boolean>false</Boolean>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>504.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>411.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="ScaleX">
+                          <Double>1.0</Double>
+                        </Data>
+                        <Data property="ScaleY">
+                          <Double>1.0</Double>
+                        </Data>
+                        <References objects="DiscProfile/ND0319" property="Symbol"/>
+                      </Object>
+                      <Object type="Core/Diagram.Text">
+                        <Data property="Alignment">
+                          <DataReference data="Core/Diagram.TextAlignment.LeftBottom"/>
+                        </Data>
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Font">
+                          <String>Arial</String>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>504.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>411.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="Size">
+                          <Double>3.3</Double>
+                        </Data>
+                        <Components property="Template">
+                          <Object type="Core/Diagram.TextTemplate">
+                            <Components property="Fragments">
+                              <Object type="Core/Diagram.AttributeRepresentation">
+                                <Data property="AttributeName">
+                                  <String>DiscProfile/LineId</String>
+                                </Data>
+                                <References objects="#PipingNetworkSegment14" property="Object"/>
+                                <Data property="Type">
+                                  <DataReference data="Core/Diagram.AttributeRepresentationType.Value"/>
+                                </Data>
+                              </Object>
+                            </Components>
+                          </Object>
+                        </Components>
+                        <Data property="Text">
+                          <String>D-20L00004B</String>
+                        </Data>
+                      </Object>
+                    </Components>
                   </Object>
                 </Components>
                 <References objects="#PipingNetworkSegment14" property="Represents"/>
@@ -14826,7 +14992,7 @@
                         <Components property="Elements">
                           <Object type="Profile/SymbolUsage">
                             <Data property="IsMirrored">
-                              <Boolean>false</Boolean>
+                              <Boolean>true</Boolean>
                             </Data>
                             <Data property="Position">
                               <AggregatedDataValue type="Core/Diagram.Point">
@@ -14839,7 +15005,7 @@
                               </AggregatedDataValue>
                             </Data>
                             <Data property="Rotation">
-                              <Double>180.0</Double>
+                              <Double>0.0</Double>
                             </Data>
                             <Data property="ScaleX">
                               <Double>1.0</Double>
@@ -15307,7 +15473,7 @@
                   </Object>
                   <Object type="Core/Diagram.RepresentationGroup">
                     <Components property="Groups">
-                      <Object type="Core/Diagram.Static">
+                      <Object type="Core/Diagram.Label">
                         <Components property="Elements">
                           <Object type="Profile/SymbolUsage">
                             <Data property="IsMirrored">
@@ -15425,6 +15591,90 @@
                       </Object>
                     </Components>
                     <References objects="#PropertyBreak2" property="Represents"/>
+                  </Object>
+                  <Object type="Core/Diagram.Label">
+                    <Components property="Elements">
+                      <Object type="Profile/SymbolUsage">
+                        <Data property="IsMirrored">
+                          <Boolean>false</Boolean>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>564.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>194.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="ScaleX">
+                          <Double>1.0</Double>
+                        </Data>
+                        <Data property="ScaleY">
+                          <Double>1.0</Double>
+                        </Data>
+                        <References objects="DiscProfile/ND0320" property="Symbol"/>
+                      </Object>
+                      <Object type="Core/Diagram.Text">
+                        <Data property="Alignment">
+                          <DataReference data="Core/Diagram.TextAlignment.LeftBottom"/>
+                        </Data>
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Font">
+                          <String>Arial</String>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>564.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>194.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="Size">
+                          <Double>3.3</Double>
+                        </Data>
+                        <Components property="Template">
+                          <Object type="Core/Diagram.TextTemplate">
+                            <Components property="Fragments">
+                              <Object type="Core/Diagram.AttributeRepresentation">
+                                <Data property="AttributeName">
+                                  <String>PipingClassCode</String>
+                                </Data>
+                                <References objects="#PipingNetworkSegment28" property="Object"/>
+                                <Data property="Type">
+                                  <DataReference data="Core/Diagram.AttributeRepresentationType.Value"/>
+                                </Data>
+                              </Object>
+                            </Components>
+                          </Object>
+                        </Components>
+                        <Data property="Text">
+                          <String>AD750</String>
+                        </Data>
+                      </Object>
+                    </Components>
                   </Object>
                 </Components>
                 <References objects="#PipingNetworkSegment28" property="Represents"/>
@@ -15599,6 +15849,90 @@
                       </Object>
                     </Components>
                     <References objects="#Flange16" property="Represents"/>
+                  </Object>
+                  <Object type="Core/Diagram.Label">
+                    <Components property="Elements">
+                      <Object type="Profile/SymbolUsage">
+                        <Data property="IsMirrored">
+                          <Boolean>false</Boolean>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>560.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>194.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="ScaleX">
+                          <Double>1.0</Double>
+                        </Data>
+                        <Data property="ScaleY">
+                          <Double>1.0</Double>
+                        </Data>
+                        <References objects="DiscProfile/ND0320" property="Symbol"/>
+                      </Object>
+                      <Object type="Core/Diagram.Text">
+                        <Data property="Alignment">
+                          <DataReference data="Core/Diagram.TextAlignment.RightBottom"/>
+                        </Data>
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Font">
+                          <String>Arial</String>
+                        </Data>
+                        <Data property="Position">
+                          <AggregatedDataValue type="Core/Diagram.Point">
+                            <Data property="X">
+                              <Double>560.0</Double>
+                            </Data>
+                            <Data property="Y">
+                              <Double>194.0</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="Rotation">
+                          <Double>0.0</Double>
+                        </Data>
+                        <Data property="Size">
+                          <Double>3.3</Double>
+                        </Data>
+                        <Components property="Template">
+                          <Object type="Core/Diagram.TextTemplate">
+                            <Components property="Fragments">
+                              <Object type="Core/Diagram.AttributeRepresentation">
+                                <Data property="AttributeName">
+                                  <String>PipingClassCode</String>
+                                </Data>
+                                <References objects="#PipingNetworkSegment29" property="Object"/>
+                                <Data property="Type">
+                                  <DataReference data="Core/Diagram.AttributeRepresentationType.Value"/>
+                                </Data>
+                              </Object>
+                            </Components>
+                          </Object>
+                        </Components>
+                        <Data property="Text">
+                          <String>AS200</String>
+                        </Data>
+                      </Object>
+                    </Components>
                   </Object>
                 </Components>
                 <References objects="#PipingNetworkSegment29" property="Represents"/>
